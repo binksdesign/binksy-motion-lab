@@ -27,7 +27,7 @@ const info = await BinksyAPI.describe(); // { app, version, apiVersion: "1", des
 | `motionlab_nombre_images` | `BinksyAPI.setImageCount()` | Nombre d’images utilisées par le modèle. |
 | `motionlab_regler` | `BinksyAPI.setValues()` | Règle des valeurs par chemin (tp.…, bg.…, logo.…, tx.…). |
 | `motionlab_fond` | `BinksyAPI.setBackground()` | Fond couleur, dégradé ou image fournie. |
-| `motionlab_importer` | `BinksyAPI.importer()` | Importe images / vidéos dans les emplacements, ou un projet .json. |
+| `motionlab_importer` | `BinksyAPI.importer()` | Importe images / vidéos dans les emplacements, un morceau de musique, ou un projet .json. |
 | `motionlab_vider` | `BinksyAPI.clearSlots()` | Vide des emplacements. |
 | `motionlab_exemples` | `BinksyAPI.loadExamples()` | Remet les visuels d’exemple (tests seulement). |
 | `motionlab_ajouter_texte` | `BinksyAPI.addText()` | Ajoute un calque texte (texte fourni / validé). |
@@ -35,10 +35,21 @@ const info = await BinksyAPI.describe(); // { app, version, apiVersion: "1", des
 | `motionlab_logo` | `BinksyAPI.setLogo()` | Pose, place, règle ou retire le logo fourni. |
 | `motionlab_image_cle` | `BinksyAPI.setKeyframe()` | Pose / modifie / retire une image clé à un instant (0–1). |
 | `motionlab_temps` | `BinksyAPI.setTime()` | Tête de lecture et lecture / pause. |
-| `motionlab_exporter` | `BinksyAPI.exporter()` | Exporte MP4, WebM, PNG ou projet .json (base64). |
+| `motionlab_exporter` | `BinksyAPI.exporter()` | Exporte MP4, WebM, GIF, PNG ou projet .json (base64), film ou scène, un ou plusieurs formats. |
 | `motionlab_enregistrer_projet` | `BinksyAPI.saveProject()` | Enregistre le projet et ses médias dans le navigateur. |
 | `motionlab_lister_projets` | `BinksyAPI.listProjects()` | Liste les projets enregistrés. |
 | `motionlab_ouvrir_projet` | `BinksyAPI.openProject()` | Ouvre un projet enregistré (avec ses médias). |
+| `motionlab_options` | `BinksyAPI.listOptions()` | Liste les choix : transitions, musiques, couleurs, caméras, effets et titres. |
+| `motionlab_montage_auto` | `BinksyAPI.autoEdit()` | Monte un film complet (scènes, transitions, musique, titres). |
+| `motionlab_ajouter_scene` | `BinksyAPI.addScene()` | Ajoute une scène au film. |
+| `motionlab_choisir_scene` | `BinksyAPI.selectScene()` | Ouvre une scène pour la régler. |
+| `motionlab_regler_scene` | `BinksyAPI.setScene()` | Durée, départ et transition d’une scène. |
+| `motionlab_deplacer_scene` | `BinksyAPI.moveScene()` | Change l’ordre des scènes. |
+| `motionlab_supprimer_scene` | `BinksyAPI.removeScene()` | Supprime une scène. |
+| `motionlab_lire_film` | `BinksyAPI.playFilm()` | Lit le film entier ou l’arrête. |
+| `motionlab_musique` | `BinksyAPI.setMusic()` | Pose, règle ou retire la musique. |
+| `motionlab_finitions` | `BinksyAPI.setLook()` | Couleur, grain, bandes, caméra et réaction au rythme. |
+| `motionlab_animer_texte` | `BinksyAPI.animateText()` | Entrée, sortie et boucle d’un texte. |
 | `motionlab_reset` | `BinksyAPI.reset()` | Remet la session par défaut (confirm: true après accord). |
 
 Les médias importés (emplacements, fond, logo) sont gardés automatiquement dans le navigateur (IndexedDB) avec les réglages : au rechargement, tout revient tel quel. motionlab_enregistrer_projet sert à garder une version nommée en plus de la session en cours. Les visuels d’exemple sont marqués example: true dans get_state : ne les livre jamais.
@@ -240,14 +251,44 @@ Au rechargement, les médias de l’utilisateur et les réglages reviennent tels
 
 ## 9. Limites et erreurs
 
-- Pas de son, ni à l’import ni à l’export.
+- Son : la musique du film seulement. Le son des vidéos importées dans les emplacements n’est pas repris. Le GIF est muet. Selon le navigateur, le MP4 sort en AAC ou en Opus.
 - Une vidéo dans un emplacement se répète sur sa propre durée : pour une boucle parfaite, durée de boucle multiple de celle de la vidéo.
 - Images réduites à 2048 px sur leur grand côté (1600 px sur appareil tactile).
-- Textes à plat, par-dessus l’animation (ni inclinés ni en 3D) ; 4 polices : Instrument Sans, Clash Display, Instrument Serif, DM Mono.
+- Textes à plat, par-dessus l’animation (ni inclinés ni en 3D) ; 19 polices, plus celles que l’utilisateur importe (`listOptions()`).
 - Les cartes sont triées carte par carte : avec des réglages extrêmes, deux cartes qui se croisent peuvent mal se superposer.
 - Quelques modèles débordent volontairement du cadre (Ticker incliné, Cascade iso, Grande roue).
 - Messages : « Ce fichier n’a pas pu être lu. » (média illisible), « Ce fichier n’est pas un projet Motion Lab. » (.json invalide), « L’export a échoué : … » (encodeur indisponible pour ce format ou cette définition : essaie WebM ou une définition plus basse).
 - Sans WebGL2, l’app ne peut pas démarrer.
+
+## 10. Film, scènes, musique et finitions
+
+Une session contient une ou plusieurs **scènes**. Avec une seule scène, tout marche comme avant : une boucle parfaite. À partir de deux, l’app monte un **film**. Fond, format et finitions valent pour tout le film. Modèle, durée, réglages, textes et images clés appartiennent à la scène ouverte.
+
+- **Montage automatique** : `autoEdit({ mood, seconds, title, end, music, style, seed })`. `mood` vaut `calme`, `dynamique` ou `percutant`. `title` et `end` sont écrits tels quels : n’envoie que des textes validés. Il remplace les scènes en place, l’utilisateur peut annuler.
+- **À la main** : `addScene`, `selectScene`, `setScene`, `moveScene`, `removeScene`. Les index partent de 0.
+- **Musique** : `setMusic({ style })` fabrique un morceau dans le navigateur, libre de droits. Pour un morceau de l’utilisateur, passe le fichier audio à `importer`. `syncScenes: true` cale les coupes sur le rythme.
+- **Finitions** : `setLook({ grade, grain, vignette, leak, bars, camera, pulse })`. `pulse` demande une musique.
+- **Textes animés** : `animateText({ id, in, out, loop, by })`, avec `by` à `all`, `line`, `word` ou `letter`.
+- **Valeurs exactes** : demande-les à `listOptions()`, n’en devine aucune.
+
+```js
+await BinksyAPI.listOptions();
+await BinksyAPI.autoEdit({ mood: "dynamique", seconds: 15, title: "<titre validé>" });
+await BinksyAPI.setLook({ grade: "teal", grain: 0.2 });
+await BinksyAPI.exporter({ format: "mp4", scope: "film", ratios: ["9:16", "1:1"] }); // un .zip
+await BinksyAPI.exporter({ format: "gif", scope: "scene" });
+```
+
+| Zone | Sélecteur | Rôle |
+|---|---|---|
+| Onglet | `.tab[data-tab="film"]` | Montage automatique, scènes, musique, finitions. |
+| Montage | `#afTitle`, `#afEnd`, `#afGo` | Titre, texte de fin, lancer le montage. |
+| Scènes | `#scBar [data-sc="N"]` | Scène N (0 = première), à glisser pour changer l’ordre. |
+| Scènes | `#scBar [data-s="film"]`, `[data-s="add"]` | Lire le film, ajouter une scène. |
+| Musique | `#audioIn` | `input[type=file]` caché pour un morceau. |
+| Bibliothèque | `#libFil` | Filtres : favoris, récents, nombre d’images. |
+| Style | `#varBtn` | Voir des variantes du modèle. |
+| Aperçu | `#fsBtn`, `#safeBtn` | Plein écran, repères des applis. |
 
 ---
 ---
@@ -276,7 +317,7 @@ It lives in two places, always identical: `AGENTS.md` (Markdown, French then Eng
 | `motionlab_nombre_images` | `BinksyAPI.setImageCount()` | Number of images used. |
 | `motionlab_regler` | `BinksyAPI.setValues()` | Sets values by path. |
 | `motionlab_fond` | `BinksyAPI.setBackground()` | Colour, gradient or image background. |
-| `motionlab_importer` | `BinksyAPI.importer()` | Imports images / videos into slots, or a .json project. |
+| `motionlab_importer` | `BinksyAPI.importer()` | Imports images / videos into slots, a music track, or a .json project. |
 | `motionlab_vider` | `BinksyAPI.clearSlots()` | Empties slots. |
 | `motionlab_exemples` | `BinksyAPI.loadExamples()` | Restores the example visuals (tests only). |
 | `motionlab_ajouter_texte` | `BinksyAPI.addText()` | Adds a text layer (provided / approved text). |
@@ -284,10 +325,21 @@ It lives in two places, always identical: `AGENTS.md` (Markdown, French then Eng
 | `motionlab_logo` | `BinksyAPI.setLogo()` | Sets, places or removes the provided logo. |
 | `motionlab_image_cle` | `BinksyAPI.setKeyframe()` | Adds / edits / removes a keyframe (0–1). |
 | `motionlab_temps` | `BinksyAPI.setTime()` | Playhead and play / pause. |
-| `motionlab_exporter` | `BinksyAPI.exporter()` | Exports MP4, WebM, PNG or .json project (base64). |
+| `motionlab_exporter` | `BinksyAPI.exporter()` | Exports MP4, WebM, GIF, PNG or .json project (base64), film or scene, one or several ratios. |
 | `motionlab_enregistrer_projet` | `BinksyAPI.saveProject()` | Saves the project and its media in the browser. |
 | `motionlab_lister_projets` | `BinksyAPI.listProjects()` | Lists saved projects. |
 | `motionlab_ouvrir_projet` | `BinksyAPI.openProject()` | Opens a saved project (with media). |
+| `motionlab_options` | `BinksyAPI.listOptions()` | Lists the choices: transitions, music, grades, cameras, effects and titles. |
+| `motionlab_montage_auto` | `BinksyAPI.autoEdit()` | Edits a full film (scenes, transitions, music, titles). |
+| `motionlab_ajouter_scene` | `BinksyAPI.addScene()` | Adds a scene to the film. |
+| `motionlab_choisir_scene` | `BinksyAPI.selectScene()` | Opens a scene for editing. |
+| `motionlab_regler_scene` | `BinksyAPI.setScene()` | Length, start point and transition of a scene. |
+| `motionlab_deplacer_scene` | `BinksyAPI.moveScene()` | Reorders scenes. |
+| `motionlab_supprimer_scene` | `BinksyAPI.removeScene()` | Removes a scene. |
+| `motionlab_lire_film` | `BinksyAPI.playFilm()` | Plays or stops the whole film. |
+| `motionlab_musique` | `BinksyAPI.setMusic()` | Sets, tunes or removes the music. |
+| `motionlab_finitions` | `BinksyAPI.setLook()` | Grade, grain, bars, camera and beat reaction. |
+| `motionlab_animer_texte` | `BinksyAPI.animateText()` | In, out and loop animation of a text. |
 | `motionlab_reset` | `BinksyAPI.reset()` | Resets the session (confirm: true). |
 
 Imported media (slots, background, logo) are auto-saved in the browser (IndexedDB) along with the settings: after a reload everything comes back as it was. motionlab_enregistrer_projet keeps a named version on top of the current session. Example visuals are flagged example: true in get_state: never deliver them.
@@ -462,11 +514,41 @@ On reload, the user’s media and settings come back as they were (example visua
 
 ## 9. Limits and errors
 
-- No sound, neither on import nor on export.
+- Sound: the film music only. Audio from videos placed in slots is not used. GIFs are silent. Depending on the browser, MP4 audio is AAC or Opus.
 - A video in a slot repeats on its own duration: for a seamless loop, make the loop duration a multiple of the video’s.
 - Images are downscaled to 2048 px on their long side (1600 px on touch devices).
-- Texts stay flat, on top of the animation (not tilted, not 3D); 4 fonts: Instrument Sans, Clash Display, Instrument Serif, DM Mono.
+- Texts stay flat, on top of the animation (not tilted, not 3D); 19 fonts, plus any font the user imports (`listOptions()`).
 - Cards are sorted card by card: with extreme settings, two crossing cards may overlap in the wrong order.
 - A few templates overflow the frame on purpose (Ticker incliné, Cascade iso, Grande roue).
 - Messages: “Ce fichier n’a pas pu être lu.” (unreadable media), “Ce fichier n’est pas un projet Motion Lab.” (invalid .json), “L’export a échoué : …” (no encoder for this format or resolution: try WebM or a lower resolution).
 - Without WebGL2, the app cannot start.
+
+## 10. Film, scenes, music and finishing
+
+A session holds one or more **scenes**. With a single scene everything works as before: a seamless loop. From two scenes on, the app edits a **film**. Background, ratio and finishing apply to the whole film. Template, length, settings, texts and keyframes belong to the open scene.
+
+- **Auto edit**: `autoEdit({ mood, seconds, title, end, music, style, seed })`. `mood` is `calme`, `dynamique` or `percutant`. `title` and `end` are written as is: only send approved copy. It replaces the current scenes, and the user can undo.
+- **By hand**: `addScene`, `selectScene`, `setScene`, `moveScene`, `removeScene`. Indexes start at 0.
+- **Music**: `setMusic({ style })` builds a royalty-free track in the browser. For the user’s own track, pass the audio file to `importer`. `syncScenes: true` snaps cuts to the beat.
+- **Finishing**: `setLook({ grade, grain, vignette, leak, bars, camera, pulse })`. `pulse` needs music.
+- **Animated texts**: `animateText({ id, in, out, loop, by })`, with `by` set to `all`, `line`, `word` or `letter`.
+- **Exact values**: ask `listOptions()`, never guess them.
+
+```js
+await BinksyAPI.listOptions();
+await BinksyAPI.autoEdit({ mood: "dynamique", seconds: 15, title: "<approved title>" });
+await BinksyAPI.setLook({ grade: "teal", grain: 0.2 });
+await BinksyAPI.exporter({ format: "mp4", scope: "film", ratios: ["9:16", "1:1"] }); // a .zip
+await BinksyAPI.exporter({ format: "gif", scope: "scene" });
+```
+
+| Area | Selector | Purpose |
+|---|---|---|
+| Tab | `.tab[data-tab="film"]` | Auto edit, scenes, music, finishing. |
+| Edit | `#afTitle`, `#afEnd`, `#afGo` | Title, end text, run the edit. |
+| Scenes | `#scBar [data-sc="N"]` | Scene N (0 = first), drag to reorder. |
+| Scenes | `#scBar [data-s="film"]`, `[data-s="add"]` | Play the film, add a scene. |
+| Music | `#audioIn` | Hidden `input[type=file]` for a track. |
+| Library | `#libFil` | Filters: favourites, recent, number of images. |
+| Style | `#varBtn` | Show variants of the template. |
+| Preview | `#fsBtn`, `#safeBtn` | Full screen, app safe areas. |
