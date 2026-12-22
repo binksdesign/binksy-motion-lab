@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Documentation — Motion Lab</title>
-<meta name="description" content="Mode d’emploi de Motion Lab : importer tes visuels, choisir parmi 258 modèles, format, style, fond, textes et logo, images clés, export MP4, WebM ou PNG, projets, raccourcis et limites.">
+<meta name="description" content="Mode d’emploi de Motion Lab : importer tes visuels, choisir parmi 258 modèles, format, style, fond, textes et logo, images clés, film avec musique, export MP4, WebM, GIF ou PNG, projets, raccourcis et limites.">
 <meta name="theme-color" content="#111111">
 <meta name="author" content="Binks Design">
 <meta property="og:title" content="Documentation — Motion Lab">
-<meta property="og:description" content="Mode d’emploi de Motion Lab : importer tes visuels, choisir parmi 258 modèles, format, style, fond, textes et logo, images clés, export MP4, WebM ou PNG, projets, raccourcis et limites.">
+<meta property="og:description" content="Mode d’emploi de Motion Lab : importer tes visuels, choisir parmi 258 modèles, format, style, fond, textes et logo, images clés, film avec musique, export MP4, WebM, GIF ou PNG, projets, raccourcis et limites.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cg transform='translate%284 4%29'%3E%3Crect x='3.5' y='6' width='9' height='12' rx='2.2' fill='none' stroke='%23f2f2f0' stroke-width='2'/%3E%3Crect x='11.5' y='6' width='9' height='12' rx='2.2' fill='%23f2f2f0' transform='rotate%2812 16 12%29'/%3E%3Ccircle cx='18.6' cy='5.2' r='2' fill='%23ff5500'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="alternate" type="text/markdown" href="AGENTS.md" title="Mode d’emploi pour agents IA (Markdown, FR puis EN)">
@@ -62,12 +62,13 @@
           <li><a href="#fond"><span class="n">06</span><span>Fond et durée</span></a></li>
           <li><a href="#texte"><span class="n">07</span><span>Textes et logo</span></a></li>
           <li><a href="#cles"><span class="n">08</span><span>Images clés et frise</span></a></li>
-          <li><a href="#exporter"><span class="n">09</span><span>Exporter</span></a></li>
-          <li><a href="#projets"><span class="n">10</span><span>Projets et sauvegarde locale</span></a></li>
-          <li><a href="#mobile"><span class="n">11</span><span>Sur téléphone et tablette</span></a></li>
-          <li><a href="#raccourcis"><span class="n">12</span><span>Raccourcis clavier</span></a></li>
-          <li><a href="#faq"><span class="n">13</span><span>FAQ et limites</span></a></li>
-          <li><a href="#agents"><span class="n">14</span><span>Agents IA</span></a></li>
+          <li><a href="#film"><span class="n">09</span><span>Film, musique et finitions</span></a></li>
+          <li><a href="#exporter"><span class="n">10</span><span>Exporter</span></a></li>
+          <li><a href="#projets"><span class="n">11</span><span>Projets et sauvegarde locale</span></a></li>
+          <li><a href="#mobile"><span class="n">12</span><span>Sur téléphone et tablette</span></a></li>
+          <li><a href="#raccourcis"><span class="n">13</span><span>Raccourcis clavier</span></a></li>
+          <li><a href="#faq"><span class="n">14</span><span>FAQ et limites</span></a></li>
+          <li><a href="#agents"><span class="n">15</span><span>Agents IA</span></a></li>
         </ol>
       </nav>
     </details>
@@ -78,11 +79,12 @@
         <h2><span class="n">01</span><span>Démarrer</span></h2>
         <p>Motion Lab tient en une seule page, <a href="app.html">app.html</a>. Rien à installer, aucun compte : ouvre la page, mets tes visuels, choisis un modèle, exporte.</p>
         <ol>
-          <li><strong>Médias</strong> : clique sur <em>Tout vider</em> pour retirer les visuels d’exemple, puis importe tes images ou tes vidéos.</li>
+          <li><strong>Médias</strong> : importe tes images ou tes vidéos. Elles remplacent les exemples toutes seules.</li>
           <li><strong>Modèle</strong> : choisis-le dans la bibliothèque à gauche (recherche en haut).</li>
           <li><strong>Format</strong> : 16:9, 4:3, 1:1, 4:5, 3:4 ou 9:16, en haut de l’aperçu.</li>
           <li><strong>Style</strong> et <strong>Texte</strong> : règle le modèle, le fond, la durée de la boucle, ajoute un titre et ton logo.</li>
-          <li><strong>Exporter</strong> (bouton orange en haut à droite) : MP4, WebM ou PNG. Le fichier arrive dans tes téléchargements.</li>
+          <li><strong>Film</strong> : lance le montage automatique, ou enchaîne toi-même plusieurs scènes avec une musique. Cette étape est facultative.</li>
+          <li><strong>Exporter</strong> (bouton orange en haut à droite) : MP4, WebM, GIF ou PNG. Le fichier arrive dans tes téléchargements.</li>
         </ol>
         <div class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p>Motion Lab dessine avec la carte graphique, en <strong>WebGL2</strong>, et encode la vidéo avec <strong>WebCodecs</strong> quand le navigateur le permet. Utilise un Chrome, Edge, Firefox ou Safari récent.</p></div>
         <p>À l’ouverture, l’app charge des <strong>visuels d’exemple</strong> dans les emplacements et reprend tes réglages de la dernière fois. L’adresse <a href="app.html?fresh">app.html?fresh</a> ignore ces réglages mémorisés et repart du modèle par défaut (Flux vitrine).</p>
@@ -93,7 +95,7 @@
         <p>L’onglet <strong>Médias</strong> (à droite) liste les <strong>emplacements</strong> : chaque modèle y pioche ses images dans l’ordre.</p>
         <ul>
           <li><strong>Importer</strong> : clique sur <em>Importe tes images ou vidéos</em>, ou glisse tes fichiers sur l’aperçu ou sur l’onglet Médias. Plusieurs fichiers à la fois, c’est possible.</li>
-          <li>Les fichiers vont dans les <strong>emplacements vides</strong>, puis à la suite. Comme les exemples remplissent les 12 premiers emplacements, <strong>clique d’abord sur <em>Tout vider</em></strong> pour que tes visuels soient utilisés. Tu peux aussi déposer un fichier directement sur un emplacement pour le remplacer.</li>
+          <li>Les fichiers vont dans les <strong>emplacements vides</strong>, puis à la suite. Les exemples laissent leur place à tes visuels dès le premier import. Tu peux aussi déposer un fichier directement sur un emplacement pour le remplacer.</li>
           <li><strong>Images utilisées</strong> : les boutons − et + règlent combien d’emplacements le modèle utilise, dans la plage propre au modèle (indiquée sous le titre, par exemple « de 4 à 16 images »). Les emplacements au-delà sont grisés.</li>
           <li>Sur chaque emplacement : <strong>Recadrer</strong> (glisse l’image, zoom de 1 à 3), <strong>Remplacer</strong>, <strong>Vider</strong>. Glisse un emplacement sur un autre pour changer l’ordre.</li>
           <li><strong>Exemples</strong> remet les visuels d’exemple ; <strong>Tout vider</strong> vide tous les emplacements.</li>
@@ -109,7 +111,7 @@
 
       <section id="modeles">
         <h2><span class="n">03</span><span>Les 258 modèles</span></h2>
-        <p>La bibliothèque, à gauche, range les modèles par famille. Chaque vignette est calculée avec <strong>tes</strong> visuels ; la recherche filtre par nom de modèle ou de famille. Un clic applique le modèle : tes médias, tes textes et ton logo restent en place.</p>
+        <p>La bibliothèque, à gauche, range les modèles par famille. Chaque vignette est calculée avec <strong>tes</strong> visuels ; la recherche filtre par nom de modèle ou de famille, et les filtres gardent tes <strong>favoris</strong>, les derniers utilisés ou ceux qui vont avec ton nombre d’images. L’étoile ajoute un favori, <strong>Surprise</strong> en choisit un pour toi. Un clic applique le modèle : tes médias, tes textes et ton logo restent en place.</p>
         <div class="tbl"><table>
           <thead><tr><th>Famille</th><th>Modèles</th><th>Exemples</th></tr></thead>
           <tbody>
@@ -168,10 +170,11 @@
         <p><strong>Ajouter</strong> crée un calque texte (« Nouveau projet » par défaut) à remplacer par le tien. Pour chaque texte :</p>
         <ul>
           <li>le texte lui-même (un retour à la ligne = une nouvelle ligne) ;</li>
-          <li>la police : <strong>Instrument Sans</strong>, <strong>Clash Display</strong>, <strong>Instrument Serif</strong> ou <strong>DM Mono</strong> ;</li>
+          <li>la police, dans une liste variée ou en important la tienne ;</li>
           <li>la graisse (Normal, Moyen, Gras) et l’alignement ;</li>
           <li>la taille, la couleur, l’opacité et la position (Haut, Centre, Bas) — les quatre s’animent.</li>
         </ul>
+        <p>Les <strong>titres prêts à l’emploi</strong> posent un texte déjà réglé et animé : géant, élégant, étiquette, machine à écrire, karaoké, compteur… Chaque texte peut aussi avoir son <strong>entrée</strong>, sa <strong>sortie</strong> et son <strong>mouvement continu</strong>, d’un bloc, par ligne, par mot ou par lettre.</p>
         <p>Glisse un texte directement sur l’aperçu pour le placer. Les textes restent à plat, par-dessus l’animation : ni inclinés, ni en 3D.</p>
         <h3>Logo</h3>
         <p><strong>Importer un logo</strong> (PNG ou SVG) le pose en surimpression. Règle sa taille et son opacité (animables), choisis une des cinq positions rapides (quatre coins ou centre) ou glisse-le sur l’aperçu. <strong>Logo d’exemple</strong> pose le logo Binks Design pour tester.</p>
@@ -190,13 +193,35 @@
         <div class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p>Après la dernière clé, l’animation revient vers la première : la boucle reste parfaite sans rien faire de plus.</p></div>
       </section>
 
+      <section id="film">
+        <h2><span class="n">09</span><span>Film, musique et finitions</span></h2>
+        <p>L’onglet <strong>Film</strong> enchaîne plusieurs modèles dans une seule vidéo. Tant que tu n’as qu’une scène, rien ne change : tu gardes ta boucle.</p>
+        <h3>Montage automatique</h3>
+        <p>Choisis une ambiance et une durée, écris un titre si tu veux, puis lance. L’app choisit les modèles, coupe sur le rythme, pose les transitions et la musique. <strong>Une autre version</strong> refait un montage différent. Annuler te rend ce que tu avais avant.</p>
+        <h3>Scènes</h3>
+        <ul>
+          <li><strong>Ajouter une scène</strong> sous l’aperçu, puis choisis son modèle à gauche ;</li>
+          <li>clique une vignette pour régler cette scène, glisse-la pour changer l’ordre ;</li>
+          <li>règle sa durée, son point de départ et son <strong>passage à la suite</strong> : fondu, zoom, volet, iris, mosaïque, glitch… ;</li>
+          <li><strong>Le film</strong> lit tout depuis le début.</li>
+        </ul>
+        <h3>Musique</h3>
+        <p>Choisis un style fabriqué dans ton navigateur, libre de droits, ou importe ton morceau. Tu règles le volume, l’entrée et la sortie, et tu peux caler les scènes sur le rythme.</p>
+        <h3>Finitions</h3>
+        <p>Couleur, grain, vignettage, lumière, bandes cinéma, mouvement de caméra et réaction au rythme s’appliquent à tout le film.</p>
+      </section>
+
       <section id="exporter">
-        <h2><span class="n">09</span><span>Exporter</span></h2>
+        <h2><span class="n">10</span><span>Exporter</span></h2>
         <p><strong>Exporter</strong> ouvre les réglages de sortie :</p>
         <div class="tbl"><table>
           <thead><tr><th>Réglage</th><th>Choix</th></tr></thead>
           <tbody>
-            <tr><td>Format</td><td>MP4, WebM ou Image PNG (l’image affichée à l’instant courant)</td></tr>
+            <tr><td>Contenu</td><td>Tout le film ou seulement la scène ouverte, quand il y a plusieurs scènes</td></tr>
+            <tr><td>Format</td><td>MP4, WebM, GIF ou image PNG (celle affichée à l’instant courant)</td></tr>
+            <tr><td>Formats en plus</td><td>Les autres cadres dans le même export, réunis dans un .zip</td></tr>
+            <tr><td>Répéter la boucle</td><td>Pour une vidéo plus longue avec une seule scène</td></tr>
+            <tr><td>Son</td><td>Avec ou sans la musique du film</td></tr>
             <tr><td>Définition</td><td>1080p ou 4K ; 8K seulement si ton navigateur et ta carte graphique le permettent</td></tr>
             <tr><td>Fluidité</td><td>30 ou 60 images/s (vidéo)</td></tr>
           </tbody>
@@ -213,7 +238,7 @@
       </section>
 
       <section id="projets">
-        <h2><span class="n">10</span><span>Projets et sauvegarde locale</span></h2>
+        <h2><span class="n">11</span><span>Projets et sauvegarde locale</span></h2>
         <p><strong>Ce qui revient tout seul au rechargement</strong> : le modèle, le format, les réglages, le fond, la durée, les textes, les images clés <strong>et tes médias</strong> (images, vidéos, image de fond, logo), mémorisés dans le navigateur à chaque modification. Rien n’est envoyé en ligne. Si le stockage du navigateur est plein, un petit message te prévient que certains médias ne reviendront pas.</p>
         <p>Pour garder tes médias, <strong>Enregistrer</strong> (bas de la barre de gauche) : le projet, ses médias et une miniature sont rangés dans le navigateur. <strong>Mes projets</strong> les liste : Ouvrir, Supprimer, <strong>Exporter .json</strong> (le projet avec ses médias, à garder ou à transmettre) et <strong>Importer .json</strong>.</p>
         <p><strong>Annuler</strong> et <strong>Rétablir</strong> (en haut à droite) gardent jusqu’à 120 étapes.</p>
@@ -221,22 +246,23 @@
       </section>
 
       <section id="mobile">
-        <h2><span class="n">11</span><span>Sur téléphone et tablette</span></h2>
+        <h2><span class="n">12</span><span>Sur téléphone et tablette</span></h2>
         <p>Sous 900 px de large (ou en paysage sur téléphone), Motion Lab passe en mise en page « app » :</p>
         <ul>
           <li>en haut : la pastille de <strong>format</strong>, le menu <strong>…</strong> (Mes projets, Enregistrer), Annuler, Rétablir et <strong>Exporter</strong> ;</li>
-          <li>en bas, une barre d’onglets : <strong>Modèles</strong>, <strong>Médias</strong>, <strong>Style</strong>, <strong>Texte</strong>, <strong>Frise</strong> ; chaque onglet ouvre un panneau qui glisse depuis le bas, à tirer vers le bas pour le fermer ;</li>
+          <li>en bas, une barre d’onglets : <strong>Modèles</strong>, <strong>Médias</strong>, <strong>Style</strong>, <strong>Texte</strong>, <strong>Film</strong>, <strong>Frise</strong> ; chaque onglet ouvre un panneau qui glisse depuis le bas, à tirer vers le bas pour le fermer ;</li>
           <li>touche un emplacement pour <em>Recadrer</em>, <em>Remplacer</em> ou <em>Vider</em> ; appui long puis glisser pour le déplacer ; pince pour zoomer dans le recadrage.</li>
         </ul>
         <p>Ajoutée à l’écran d’accueil, l’app s’ouvre en plein écran.</p>
       </section>
 
       <section id="raccourcis">
-        <h2><span class="n">12</span><span>Raccourcis clavier</span></h2>
+        <h2><span class="n">13</span><span>Raccourcis clavier</span></h2>
         <div class="tbl"><table>
           <thead><tr><th>Touche</th><th>Action</th></tr></thead>
           <tbody>
             <tr><td><kbd>Espace</kbd></td><td>Lecture / pause</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Plein écran</td></tr>
             <tr><td><kbd>K</kbd></td><td>Poser ou retirer une clé, à l’instant courant, sur le dernier curseur ou la dernière couleur touchés</td></tr>
             <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Reculer / avancer d’une image (<kbd>Maj</kbd> : 10 images)</td></tr>
             <tr><td><kbd>Suppr</kbd> ou <kbd>Retour arrière</kbd></td><td>Supprimer la clé sélectionnée dans la frise</td></tr>
@@ -249,13 +275,13 @@
       </section>
 
       <section id="faq">
-        <h2><span class="n">13</span><span>FAQ et limites</span></h2>
+        <h2><span class="n">14</span><span>FAQ et limites</span></h2>
         <h3>Mes fichiers sont-ils envoyés quelque part ?</h3>
-        <p>Non. Images et vidéos sont lues, animées et encodées dans ton navigateur ; rien n’est envoyé sur un serveur. Seules les polices de l’interface (Instrument Sans, Instrument Serif, DM Mono, Clash Display) sont chargées depuis un service de polices en ligne ; hors ligne, des polices de secours prennent le relais.</p>
+        <p>Non. Images et vidéos sont lues, animées et encodées dans ton navigateur ; rien n’est envoyé sur un serveur. Seules les polices de l’interface et des titres sont chargées depuis un service de polices en ligne ; hors ligne, des polices de secours prennent le relais.</p>
         <h3>J’ai importé mes images mais je vois toujours les exemples</h3>
-        <p>Tes fichiers sont allés après les 12 emplacements d’exemple. Clique sur <em>Tout vider</em>, puis importe à nouveau, ou dépose chaque fichier sur un emplacement.</p>
+        <p>Tes images remplacent les exemples à l’import. S’il en reste, le modèle demande plus d’images que tu n’en as : baisse le nombre d’images utilisées dans Médias, ou clique sur <em>Tout vider</em> avant d’importer.</p>
         <h3>Ma vidéo exportée n’a pas de son</h3>
-        <p>C’est normal : Motion Lab ne gère pas le son.</p>
+        <p>Pose une musique dans l’onglet Film, et laisse <strong>Son</strong> activé dans Exporter. Le son de tes vidéos importées n’est pas repris, et un GIF est toujours muet.</p>
         <h3>Ma vidéo source ne boucle pas pile</h3>
         <p>Une vidéo dans un emplacement se répète sur sa propre durée. Pour une boucle parfaite, choisis une durée de boucle multiple de la durée de la vidéo.</p>
         <h3>L’export est lent</h3>
@@ -267,7 +293,7 @@
       </section>
 
       <section id="agents">
-        <h2><span class="n">14</span><span>Agents IA</span></h2>
+        <h2><span class="n">15</span><span>Agents IA</span></h2>
         <p>Motion Lab peut être piloté par un agent (Claude Code, Codex…) sans cliquer grâce à l’API JavaScript <code>window.BinksyAPI</code> et aux outils WebMCP (page <a href="mcp/index.html">MCP / Agents IA</a>), ou par son interface, dont les commandes clés ont des identifiants stables. Le mode d’emploi complet est sur la page <a href="agent/index.html">Agents IA</a> et dans <a href="AGENTS.md">AGENTS.md</a> (français puis anglais).</p>
       </section>
 
@@ -281,7 +307,6 @@
       <li><a href="docs.html">Documentation</a></li>
       <li><a href="agent/index.html">Agents IA</a></li>
       <li><a href="mcp/index.html">MCP / Agents IA</a></li>
-      <li><a href="mailto:graphistedubinks@gmail.com">graphistedubinks@gmail.com</a></li>
       <li><a class="pillk" href="https://www.instagram.com/graphiste.binks/" target="_blank" rel="noopener">Instagram @graphiste.binks</a></li>
     </ul>
     <small>Gratuit, sans compte, tout est calculé dans ton navigateur. Polices de ces pages : Clash Display (<a href="assets/fonts/ClashDisplay-FFL.txt">licence FFL</a>) et Instrument Sans (<a href="assets/fonts/InstrumentSans-OFL.txt">licence OFL</a>). Visuels d’exemple de l’app et des captures : Binks Design.</small>
